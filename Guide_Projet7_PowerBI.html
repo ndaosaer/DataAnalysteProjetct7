@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projet 7 — Guide Power BI | Global Superstore</title>
+<style>
+  :root{
+    --navy:#1F4E79;
+    --navy-dark:#163A5A;
+    --blue:#2E86C1;
+    --light-blue:#5DADE2;
+    --pale-blue:#EAF2FA;
+    --green:#1E8449;
+    --red:#C0392B;
+    --ink:#1F2530;
+    --gray:#6B7686;
+    --gray-light:#9AA5B1;
+    --bg:#F6F7FA;
+    --card:#FFFFFF;
+    --border:#E4E8EE;
+    --code-bg:#0F1B2A;
+    --code-text:#D7E3F0;
+    --code-accent:#7FC8F8;
+    --code-key:#F2B179;
+    --code-str:#8FD19E;
+    --sidebar-w:280px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+
+  .sidebar{
+    position:fixed; top:0; left:0; bottom:0; width:var(--sidebar-w);
+    background:var(--navy-dark); color:#D7E3F0; overflow-y:auto;
+    padding:28px 0 40px; z-index:100;
+  }
+  .sidebar::-webkit-scrollbar{width:6px;}
+  .sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:3px;}
+  .sidebar-brand{padding:0 24px 22px; border-bottom:1px solid rgba(255,255,255,0.1); margin-bottom:18px;}
+  .sidebar-brand .tag{
+    display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.08em;
+    color:#7FC8F8; background:rgba(127,200,248,0.12); padding:3px 9px; border-radius:4px; margin-bottom:10px;
+  }
+  .sidebar-brand h1{font-size:17px; margin:0 0 6px; color:#FFFFFF; font-weight:700; line-height:1.3;}
+  .sidebar-brand p{font-size:12px; color:#9AB0C4; margin:0;}
+  .nav-group-label{
+    font-size:10.5px; font-weight:700; letter-spacing:0.09em; text-transform:uppercase;
+    color:#5E7B96; padding:18px 24px 8px;
+  }
+  .sidebar a{
+    display:block; padding:8px 24px; color:#C3D4E3; text-decoration:none; font-size:13.5px;
+    border-left:3px solid transparent; transition:all 0.15s;
+  }
+  .sidebar a:hover{background:rgba(255,255,255,0.06); color:#FFFFFF;}
+  .sidebar a.sub{padding-left:38px; font-size:12.5px; color:#9AB0C4;}
+  .sidebar a.active{border-left-color:#7FC8F8; background:rgba(127,200,248,0.1); color:#FFFFFF;}
+
+  .content{margin-left:var(--sidebar-w); max-width:880px; padding:50px 56px 100px;}
+
+  .hero{margin-bottom:50px;}
+  .hero .eyebrow{font-size:12px; font-weight:700; letter-spacing:0.1em; color:var(--blue); text-transform:uppercase; margin-bottom:10px;}
+  .hero h1{font-size:38px; font-weight:800; color:var(--navy); margin:0 0 14px; line-height:1.15;}
+  .hero .sub{font-size:16px; color:var(--gray); max-width:620px;}
+  .hero-stats{display:flex; gap:14px; margin-top:26px; flex-wrap:wrap;}
+  .hero-stat{background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 18px; font-size:13px; color:var(--gray);}
+  .hero-stat b{display:block; font-size:20px; color:var(--navy); font-weight:800;}
+
+  section{margin-bottom:54px; scroll-margin-top:30px;}
+  h2.section-title{
+    font-size:24px; font-weight:800; color:var(--navy); margin:0 0 6px;
+    padding-bottom:14px; border-bottom:2px solid var(--border);
+  }
+  h3{font-size:18px; font-weight:700; color:var(--ink); margin:32px 0 12px;}
+  h4{font-size:14.5px; font-weight:700; color:var(--navy); margin:22px 0 10px; text-transform:uppercase; letter-spacing:0.03em;}
+  p{color:#3A4250; margin:0 0 14px; font-size:15px;}
+  ul, ol{color:#3A4250; font-size:15px; padding-left:22px; margin:0 0 16px;}
+  li{margin-bottom:7px;}
+  ol li::marker{font-weight:700; color:var(--navy);}
+  strong{color:var(--ink);}
+
+  .callout{
+    background:var(--pale-blue); border-left:4px solid var(--blue); border-radius:6px;
+    padding:14px 18px; margin:18px 0; font-size:14px; color:#1F3A52;
+  }
+  .callout .icon{margin-right:6px;}
+
+  pre.code{
+    background:var(--code-bg); color:var(--code-text); padding:18px 20px; border-radius:8px;
+    overflow-x:auto; font-family:"Consolas","SF Mono", Monaco, monospace; font-size:13px;
+    line-height:1.65; margin:16px 0;
+  }
+  pre.code .c1{color:#6E8CA8; font-style:italic;}
+  pre.code .kw{color:var(--code-accent); font-weight:600;}
+  pre.code .fn{color:#F2B179;}
+  pre.code .str{color:var(--code-str);}
+
+  table{
+    width:100%; border-collapse:collapse; margin:18px 0; font-size:13.5px; background:var(--card);
+    border-radius:8px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.05);
+  }
+  table thead th{background:var(--navy); color:#FFFFFF; text-align:left; padding:11px 16px; font-weight:600; font-size:12.5px; letter-spacing:0.02em;}
+  table tbody td{padding:10px 16px; border-bottom:1px solid var(--border); color:#3A4250;}
+  table tbody tr:last-child td{border-bottom:none;}
+  table tbody tr:nth-child(even){background:#FAFBFD;}
+
+  .checklist{list-style:none; padding:0;}
+  .checklist li{padding-left:28px; position:relative; margin-bottom:9px;}
+  .checklist li::before{content:"✓"; position:absolute; left:0; color:var(--green); font-weight:800;}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:18px 0;}
+  .mini-card{background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px 18px;}
+  .mini-card .k{font-size:12px; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:4px;}
+  .mini-card .v{font-size:14px; color:var(--ink);}
+
+  .progress-top{position:fixed; top:0; left:var(--sidebar-w); right:0; height:3px; background:transparent; z-index:200;}
+  .progress-top .bar{height:100%; width:0%; background:linear-gradient(90deg, var(--blue), var(--light-blue)); transition:width 0.1s;}
+
+  .nav-buttons{
+    display:flex; justify-content:space-between; margin-top:60px; padding-top:24px; border-top:1px solid var(--border);
+  }
+  .nav-buttons a{
+    text-decoration:none; color:#FFFFFF; background:var(--navy); padding:12px 22px; border-radius:8px;
+    font-size:13.5px; font-weight:600;
+  }
+  .nav-buttons a:hover{background:var(--navy-dark);}
+
+  footer{margin-left:var(--sidebar-w); padding:30px 56px 50px; color:var(--gray-light); font-size:12.5px; border-top:1px solid var(--border);}
+
+  @media (max-width: 900px){
+    .sidebar{display:none;}
+    .content, footer{margin-left:0; padding:30px 24px;}
+    .grid-2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-top"><div class="bar" id="progressBar"></div></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <span class="tag">PROJET 7 · POWER BI</span>
+    <h1>Dashboard Performances Commerciales</h1>
+    <p>Guide complet Power BI · Global Superstore</p>
+  </div>
+
+  <a href="#intro" class="nav-link">1. Contexte & objectifs</a>
+  <a href="#dictionnaire" class="nav-link">2. Dictionnaire de données</a>
+  <a href="#pbi-prep" class="nav-link">3. Préparation (Power Query)</a>
+  <a href="#pbi-prep" class="nav-link sub">3.3 Table Calendrier (langage M)</a>
+  <a href="#pbi-prep" class="nav-link sub">3.4 Modèle relationnel</a>
+  <a href="#pbi-dax" class="nav-link">4. Mesures DAX</a>
+  <a href="#pbi-dax" class="nav-link sub">4.1–4.2 KPI & marge</a>
+  <a href="#pbi-dax-time" class="nav-link sub">4.3 Time Intelligence</a>
+  <a href="#pbi-dax" class="nav-link sub">4.4–4.5 Classements & KPI</a>
+  <a href="#pbi-structure" class="nav-link">5. Structure & design</a>
+  <a href="#synthese" class="nav-link">6. Recommandations finales</a>
+</nav>
+
+<div class="content">
+
+  <div class="hero">
+    <div class="eyebrow">Guide pratique · Power BI · Niveau avancé</div>
+    <h1>Tableau de Bord Interactif des Performances Commerciales</h1>
+    <p class="sub">Construction complète d'un dashboard professionnel sur le dataset Global Superstore avec Power BI — du modèle de données jusqu'au design final.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>9 994</b>transactions</div>
+      <div class="hero-stat"><b>2021–2024</b>période couverte</div>
+      <div class="hero-stat"><b>4</b>régions US</div>
+      <div class="hero-stat"><b>4</b>pages de rapport</div>
+    </div>
+  </div>
+
+  <section id="intro">
+    <h2 class="section-title">1. Contexte et objectifs du projet</h2>
+
+    <h3>1.1 Problématique métier</h3>
+    <p>Une entreprise de distribution (Global Superstore) souhaite suivre ses performances commerciales en temps quasi réel : ventes, marges, performances régionales, et tendances par catégorie de produit. La direction commerciale a besoin d'un outil self-service pour explorer les données sans dépendre systématiquement de l'équipe Data.</p>
+
+    <h3>1.2 Objectifs du tableau de bord</h3>
+    <ul>
+      <li>Visualiser les KPI clés : Ventes (Sales), Profit, Marge, Quantité, Nombre de commandes.</li>
+      <li>Suivre les tendances temporelles (mensuelles, trimestrielles, annuelles) avec comparaison N / N-1.</li>
+      <li>Comparer les performances par Région, État, Catégorie et Segment de client.</li>
+      <li>Identifier les produits et clients les plus stratégiques (Top/Bottom performers).</li>
+      <li>Permettre un filtrage dynamique (slicers) pour une exploration libre des données.</li>
+    </ul>
+
+    <h3>1.3 Pourquoi Power BI pour ce projet</h3>
+    <p>Power BI excelle sur la modélisation relationnelle (vue Modèle dédiée) et le <strong>Time Intelligence</strong> natif en DAX — particulièrement adapté pour les comparaisons N/N-1, cumuls YTD, et glissants 12 mois que ce dashboard nécessite.</p>
+
+    <div class="callout">
+      <span class="icon">💡</span><strong>Global_Superstore.csv</strong> contient 9 994 lignes réalistes (2021-2024, 4 régions américaines, 3 catégories de produits) prêtes à importer directement dans Power BI.
+    </div>
+  </section>
+
+  <section id="dictionnaire">
+    <h2 class="section-title">2. Dictionnaire de données</h2>
+    <p>Avant toute modélisation, voici la structure exacte du fichier <code>Global_Superstore.csv</code>. Comprendre chaque colonne est essentiel pour construire des mesures DAX cohérentes.</p>
+
+    <table>
+      <thead><tr><th>Colonne</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Row ID</td><td>Entier</td><td>Identifiant unique de ligne</td></tr>
+        <tr><td>Order ID</td><td>Texte</td><td>Identifiant de commande (plusieurs lignes possibles)</td></tr>
+        <tr><td>Order Date</td><td>Date</td><td>Date de commande</td></tr>
+        <tr><td>Ship Date</td><td>Date</td><td>Date d'expédition</td></tr>
+        <tr><td>Ship Mode</td><td>Texte</td><td>Standard, First Class, Same Day...</td></tr>
+        <tr><td>Customer ID / Name</td><td>Texte</td><td>Identité du client</td></tr>
+        <tr><td>Segment</td><td>Texte</td><td>Consumer, Corporate, Home Office</td></tr>
+        <tr><td>Country / City / State / Region</td><td>Texte</td><td>Géographie</td></tr>
+        <tr><td>Product ID</td><td>Texte</td><td>Identifiant produit</td></tr>
+        <tr><td>Category</td><td>Texte</td><td>Furniture, Office Supplies, Technology</td></tr>
+        <tr><td>Sub-Category</td><td>Texte</td><td>Chairs, Phones, Binders...</td></tr>
+        <tr><td>Sales</td><td>Décimal</td><td>Chiffre d'affaires de la ligne</td></tr>
+        <tr><td>Quantity</td><td>Entier</td><td>Quantité vendue</td></tr>
+        <tr><td>Discount</td><td>Décimal (0-1)</td><td>Taux de remise appliqué</td></tr>
+        <tr><td>Profit</td><td>Décimal</td><td>Profit net de la ligne (peut être négatif)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="pbi-prep">
+  <h2 class="section-title">3. Préparation et modélisation des données (Power Query)</h2>
+
+  <h3>3.1 Import des données</h3>
+  <ol>
+    <li>Ouvre Power BI Desktop → Accueil → Obtenir les données → Texte/CSV.</li>
+    <li>Sélectionne <strong>Global_Superstore.csv</strong> → clique sur <strong>Transformer les données</strong> (pas Charger directement).</li>
+    <li>Vérifie que la première ligne est bien détectée comme en-tête.</li>
+  </ol>
+
+  <h3>3.2 Nettoyage et typage dans Power Query</h3>
+  <p>Dans l'éditeur Power Query, applique ces transformations dans l'ordre :</p>
+  <ul>
+    <li><strong>Order Date</strong> et <strong>Ship Date</strong> → type Date (et non Date/Heure).</li>
+    <li><strong>Sales, Profit, Discount</strong> → type Nombre décimal fixe.</li>
+    <li><strong>Quantity, Row ID</strong> → type Nombre entier.</li>
+    <li>Colonnes texte (Region, Category, Segment...) → Transformer → Format → Nettoyer + Supprimer les espaces.</li>
+    <li>Renomme la requête en <strong>« Ventes »</strong> (clic droit dans le panneau Requêtes).</li>
+  </ul>
+
+  <h3>3.3 Création d'une table de dates (Calendrier)</h3>
+  <p>Bonne pratique professionnelle : ne jamais utiliser directement la colonne Order Date pour les visuels temporels. Crée une table de dates dédiée, reliée par relation. Nouvelle requête → Requête vide, puis colle ce code M (Accueil → Éditeur avancé) :</p>
+
+  <pre class="code"><span class="kw">let</span>
+    DateDebut = <span class="fn">#date</span>(2021,1,1),
+    DateFin = <span class="fn">#date</span>(2024,12,31),
+    NbJours = <span class="fn">Duration.Days</span>(DateFin - DateDebut) + 1,
+    Liste = <span class="fn">List.Dates</span>(DateDebut, NbJours, <span class="fn">#duration</span>(1,0,0,0)),
+    Table0 = <span class="fn">Table.FromList</span>(Liste, <span class="fn">Splitter.SplitByNothing</span>(), {<span class="str">"Date"</span>}),
+    AjoutAnnee = <span class="fn">Table.AddColumn</span>(Table0, <span class="str">"Année"</span>, <span class="kw">each</span> <span class="fn">Date.Year</span>([Date])),
+    AjoutMoisNum = <span class="fn">Table.AddColumn</span>(AjoutAnnee, <span class="str">"MoisNum"</span>, <span class="kw">each</span> <span class="fn">Date.Month</span>([Date])),
+    AjoutMois = <span class="fn">Table.AddColumn</span>(AjoutMoisNum, <span class="str">"Mois"</span>, <span class="kw">each</span> <span class="fn">Date.MonthName</span>([Date], <span class="str">"fr-FR"</span>)),
+    AjoutTrimestre = <span class="fn">Table.AddColumn</span>(AjoutMois, <span class="str">"Trimestre"</span>, <span class="kw">each</span> <span class="str">"T"</span> & <span class="fn">Number.ToText</span>(<span class="fn">Date.QuarterOfYear</span>([Date]))),
+    AjoutAnneeMois = <span class="fn">Table.AddColumn</span>(AjoutTrimestre, <span class="str">"AnnéeMois"</span>, <span class="kw">each</span> <span class="fn">Date.ToText</span>([Date], <span class="str">"yyyy-MM"</span>)),
+    AjoutJourSemaine = <span class="fn">Table.AddColumn</span>(AjoutAnneeMois, <span class="str">"JourSemaine"</span>, <span class="kw">each</span> <span class="fn">Date.DayOfWeekName</span>([Date], <span class="str">"fr-FR"</span>)),
+    TypageFinal = <span class="fn">Table.TransformColumnTypes</span>(AjoutJourSemaine, {{<span class="str">"Année"</span>, Int64.Type}, {<span class="str">"MoisNum"</span>, Int64.Type}})
+<span class="kw">in</span>
+    TypageFinal</pre>
+
+  <p>Renomme cette requête <strong>« Calendrier »</strong>. Ferme et applique (Accueil → Fermer et appliquer).</p>
+
+  <h3>3.4 Construction du modèle relationnel</h3>
+  <p>Passe à la vue Modèle (icône à gauche). Crée la relation suivante :</p>
+
+  <table>
+    <thead><tr><th>Table 1</th><th>Colonne</th><th>Table 2</th><th>Colonne</th><th>Cardinalité</th></tr></thead>
+    <tbody><tr><td>Calendrier</td><td>Date</td><td>Ventes</td><td>Order Date</td><td>1 → *</td></tr></tbody>
+  </table>
+
+  <div class="callout">
+    <span class="icon">💡</span>Pour un modèle en étoile propre, désactive l'autodétection des relations (Fichier → Options → Données) et crée-les manuellement — c'est une pratique attendue en environnement professionnel.
+  </div>
+
+  <p>Marque ensuite la table Calendrier comme table de dates officielle : clic droit sur la table → Marquer comme table de dates → sélectionne la colonne Date.</p>
+</section>
+
+<section id="pbi-dax">
+  <h2 class="section-title">4. Mesures DAX</h2>
+  <p>Crée une table dédiée aux mesures pour garder le modèle propre : Modélisation → Nouvelle table → nomme-la <strong>« _Mesures »</strong>, supprime la colonne par défaut. Toutes les mesures ci-dessous y seront rangées.</p>
+
+  <h4>4.1 Mesures de base</h4>
+  <pre class="code"><span class="fn">Ventes Totales</span> = <span class="kw">SUM</span>(Ventes[Sales])
+
+<span class="fn">Profit Total</span> = <span class="kw">SUM</span>(Ventes[Profit])
+
+<span class="fn">Quantité Totale</span> = <span class="kw">SUM</span>(Ventes[Quantity])
+
+<span class="fn">Nombre de Commandes</span> = <span class="kw">DISTINCTCOUNT</span>(Ventes[Order ID])
+
+<span class="fn">Nombre de Clients</span> = <span class="kw">DISTINCTCOUNT</span>(Ventes[Customer ID])</pre>
+
+  <h4>4.2 Marge et rentabilité</h4>
+  <pre class="code"><span class="fn">Marge (%)</span> =
+<span class="kw">DIVIDE</span>([Profit Total], [Ventes Totales], 0)
+
+<span class="fn">Panier Moyen</span> =
+<span class="kw">DIVIDE</span>([Ventes Totales], [Nombre de Commandes], 0)
+
+<span class="fn">Remise Moyenne (%)</span> =
+<span class="kw">AVERAGE</span>(Ventes[Discount])
+
+<span class="fn">% Commandes Rentables</span> =
+<span class="kw">DIVIDE</span>(
+    <span class="kw">CALCULATE</span>([Nombre de Commandes], Ventes[Profit] > 0),
+    [Nombre de Commandes], 0
+)</pre>
+
+  <h4 id="pbi-dax-time">4.3 Comparaisons temporelles (Time Intelligence)</h4>
+  <p>Ces mesures nécessitent que la relation avec la table Calendrier soit active et marquée comme table de dates.</p>
+  <pre class="code"><span class="fn">Ventes N-1</span> =
+<span class="kw">CALCULATE</span>([Ventes Totales], <span class="kw">SAMEPERIODLASTYEAR</span>(Calendrier[Date]))
+
+<span class="fn">Évolution Ventes (%)</span> =
+<span class="kw">DIVIDE</span>([Ventes Totales] - [Ventes N-1], [Ventes N-1], 0)
+
+<span class="fn">Profit N-1</span> =
+<span class="kw">CALCULATE</span>([Profit Total], <span class="kw">SAMEPERIODLASTYEAR</span>(Calendrier[Date]))
+
+<span class="fn">Évolution Profit (%)</span> =
+<span class="kw">DIVIDE</span>([Profit Total] - [Profit N-1], [Profit N-1], 0)
+
+<span class="fn">Ventes Cumulées (YTD)</span> =
+<span class="kw">TOTALYTD</span>([Ventes Totales], Calendrier[Date])
+
+<span class="fn">Ventes 12 Derniers Mois</span> =
+<span class="kw">CALCULATE</span>([Ventes Totales], <span class="kw">DATESINPERIOD</span>(Calendrier[Date], <span class="kw">MAX</span>(Calendrier[Date]), -12, MONTH))</pre>
+
+  <h4>4.4 Classements et Top N</h4>
+  <pre class="code"><span class="fn">Rang Produit (Ventes)</span> =
+<span class="kw">RANKX</span>(<span class="kw">ALL</span>(Ventes[Product ID]), [Ventes Totales], , DESC)
+
+<span class="fn">Top 10 Clients Flag</span> =
+<span class="kw">VAR</span> RangClient =
+    <span class="kw">RANKX</span>(<span class="kw">ALL</span>(Ventes[Customer ID]), [Ventes Totales], , DESC)
+<span class="kw">RETURN IF</span>(RangClient <= 10, 1, 0)</pre>
+
+  <h4>4.5 Mesures pour cartes KPI avec mise en forme conditionnelle</h4>
+  <pre class="code"><span class="fn">Indicateur Évolution Ventes</span> =
+<span class="kw">VAR</span> Evol = [Évolution Ventes (%)]
+<span class="kw">RETURN SWITCH</span>(
+    <span class="kw">TRUE</span>(),
+    Evol > 0, <span class="str">"▲ "</span> & <span class="kw">FORMAT</span>(Evol, <span class="str">"0.0%"</span>),
+    Evol < 0, <span class="str">"▼ "</span> & <span class="kw">FORMAT</span>(Evol, <span class="str">"0.0%"</span>),
+    <span class="str">"– 0.0%"</span>
+)</pre>
+
+  <div class="callout">
+    <span class="icon">💡</span>Astuce pro : regroupe les mesures par dossier (clic droit → propriétés → Dossier d'affichage) : « 01 KPI », « 02 Time Intelligence », « 03 Classements ». Le panneau Champs reste lisible pour quiconque ouvre ton .pbix.
+  </div>
+</section>
+
+<section id="pbi-structure">
+  <h2 class="section-title">5. Structure des pages et design du dashboard</h2>
+
+  <h3>5.1 Architecture du rapport — 4 pages</h3>
+  <table>
+    <thead><tr><th>Page</th><th>Objectif</th><th>Visuels principaux</th></tr></thead>
+    <tbody>
+      <tr><td>1. Vue d'ensemble</td><td>KPI globaux et tendance générale</td><td>Cartes KPI, graphique en aires, carte géographique</td></tr>
+      <tr><td>2. Performance produits</td><td>Analyse par catégorie / sous-catégorie</td><td>Barres horizontales, treemap, matrice</td></tr>
+      <tr><td>3. Clients & segments</td><td>Top clients, segments, rentabilité</td><td>Table Top 10, donut, scatter plot</td></tr>
+      <tr><td>4. Analyse régionale</td><td>Comparaison géographique fine</td><td>Carte, barres empilées, slicers</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.2 Page 1 — Vue d'ensemble : disposition recommandée</h3>
+  <ul>
+    <li>Bandeau supérieur : titre du rapport + slicer Année (boutons) + slicer Région.</li>
+    <li>Ligne de 4 cartes KPI : Ventes Totales, Profit Total, Marge (%), Nombre de Commandes — avec évolution N-1.</li>
+    <li>Graphique en aires empilées (~60% largeur) : Ventes par mois, axe X = Calendrier[AnnéeMois].</li>
+    <li>Carte (Map ou Filled Map, ~40% largeur) : Ventes par State, infobulle Profit.</li>
+    <li>Bandeau inférieur : barres horizontales Ventes par Category.</li>
+  </ul>
+
+  <h3>5.3 Mise en forme conditionnelle des cartes KPI</h3>
+  <ol>
+    <li>Sélectionne la carte → Format → Étiquettes de catégorie → Couleur conditionnelle basée sur « Évolution Ventes (%) ».</li>
+    <li>Mise en forme conditionnelle → Couleur de police → Règles : valeur ≥ 0 → vert (#1E8449), valeur < 0 → rouge (#C0392B).</li>
+  </ol>
+
+  <h3>5.4 Charte graphique recommandée</h3>
+  <table>
+    <thead><tr><th>Élément</th><th>Couleur / Style</th></tr></thead>
+    <tbody>
+      <tr><td>Couleur primaire</td><td>#1F4E79 (bleu marine corporate)</td></tr>
+      <tr><td>Couleur alerte</td><td>#C0392B (rouge)</td></tr>
+      <tr><td>Couleur succès</td><td>#1E8449 (vert)</td></tr>
+      <tr><td>Fond des pages</td><td>#F5F6FA ou blanc</td></tr>
+      <tr><td>Police</td><td>Segoe UI (native Power BI)</td></tr>
+      <tr><td>Cartes KPI</td><td>Coins arrondis, ombre légère, fond blanc</td></tr>
+    </tbody>
+  </table>
+
+  <p>Applique ce thème JSON pour homogénéiser tout le rapport : Affichage → Thèmes → Parcourir les thèmes.</p>
+  <pre class="code">{
+  <span class="str">"name"</span>: <span class="str">"Superstore Corporate"</span>,
+  <span class="str">"dataColors"</span>: [<span class="str">"#1F4E79"</span>, <span class="str">"#2E86C1"</span>, <span class="str">"#5DADE2"</span>, <span class="str">"#85C1E9"</span>, <span class="str">"#1E8449"</span>, <span class="str">"#C0392B"</span>],
+  <span class="str">"background"</span>: <span class="str">"#FFFFFF"</span>,
+  <span class="str">"foreground"</span>: <span class="str">"#1F1F1F"</span>,
+  <span class="str">"tableAccent"</span>: <span class="str">"#1F4E79"</span>
+}</pre>
+
+  <h3>5.5 Slicers et interactivité</h3>
+  <ul>
+    <li>Slicers en mode <strong>« Boutons »</strong> (pas liste déroulante) pour Année et Région.</li>
+    <li>Synchronise les slicers entre pages : Affichage → Synchroniser les slicers.</li>
+    <li>Configure les interactions (Format → Modifier les interactions) : un clic sur une catégorie filtre la carte et la tendance, mais pas les KPI globaux (réglés sur « Aucune »).</li>
+  </ul>
+
+  <h3>5.6 Checklist avant publication</h3>
+  <ul class="checklist">
+    <li>Tous les visuels ont un titre clair et lisible.</li>
+    <li>Les nombres sont formatés (K, M) via Format → Valeurs → Unités d'affichage.</li>
+    <li>Aucune erreur DAX visible dans le panneau Champs.</li>
+    <li>Le rapport reste fluide en interaction (&lt; 2 secondes par clic).</li>
+    <li>Export PDF de contrôle réalisé pour vérifier le rendu final.</li>
+  </ul>
+</section>
+
+
+  <section id="synthese">
+  <h2 class="section-title">6. Recommandations et prochaines étapes</h2>
+
+  <h3>6.1 Power BI vs Tableau — Comparatif rapide</h3>
+  <table>
+    <thead><tr><th>Critère</th><th>Power BI</th><th>Tableau</th></tr></thead>
+    <tbody>
+      <tr><td>Langage de calcul</td><td>DAX</td><td>Calculs de champ / LOD / Calculs de table</td></tr>
+      <tr><td>Time Intelligence</td><td>Très complet nativement</td><td>Plus manuel (calculs de table, LOD)</td></tr>
+      <tr><td>Modélisation relationnelle</td><td>Très robuste (vue Modèle dédiée)</td><td>Possible, moins central au workflow</td></tr>
+      <tr><td>Coût d'entrée</td><td>Gratuit (Desktop), licence Pro pour partage</td><td>Tableau Public gratuit, payant sinon</td></tr>
+      <tr><td>Écosystème</td><td>Intégration Microsoft (Excel, Azure, Teams)</td><td>Fort sur la visualisation pure</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 Recommandations métier issues du dashboard</h3>
+  <ul>
+    <li>Surveiller en priorité les commandes avec Discount &gt; 40% : structurellement déficitaires (cf. Projet 3).</li>
+    <li>La catégorie Technology affiche la meilleure marge — à mettre en avant avec une alerte visuelle dédiée.</li>
+    <li>Mettre en place une alerte automatique si la marge mensuelle descend sous un seuil défini, par exemple 10%.</li>
+  </ul>
+
+  <h3>6.3 Pour aller plus loin</h3>
+  <ul>
+    <li>Ajouter un Quoi-Si (paramètre Quoi-Si en Power BI ; paramètre + calcul associé en Tableau) pour simuler l'impact d'une remise sur la marge.</li>
+    <li>Publier le rapport (Power BI Service ou Tableau Public) et ajouter le lien dans ton portfolio GitHub Pages / LinkedIn.</li>
+    <li>Documenter ta démarche dans un court article LinkedIn : contexte, captures d'écran, enseignements clés.</li>
+  </ul>
+
+  <div class="grid-2">
+    <div class="mini-card">
+      <div class="k">Fichiers fournis</div>
+      <div class="v">Global_Superstore.csv · Maquette dashboard_mockup.jsx</div>
+    </div>
+    <div class="mini-card">
+      <div class="k">Prochaine étape suggérée</div>
+      <div class="v">Construire la Page 1 dans l'outil de ton choix, puis valider avant les pages 2-4</div>
+    </div>
+  </div>
+</section>
+
+
+</div>
+
+<footer>
+  Projet 7 — Guide Power BI · Global Superstore · Document généré pour usage personnel d'apprentissage Data Analyst
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    document.getElementById('progressBar').style.width = scrolled + '%';
+  });
+
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.sidebar a.nav-link');
+  function onScroll(){
+    let current = '';
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if(rect.top <= 120) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+</script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projet 7 — Guide Tableau | Global Superstore</title>
+<style>
+  :root{
+    --main:#B7472A;
+    --main-dark:#7E3019;
+    --orange:#D35400;
+    --light-orange:#E59866;
+    --pale-orange:#FBEEE6;
+    --green:#1E8449;
+    --red:#C0392B;
+    --ink:#1F2530;
+    --gray:#6B7686;
+    --gray-light:#9AA5B1;
+    --bg:#F8F6F5;
+    --card:#FFFFFF;
+    --border:#EFE3DD;
+    --code-bg:#241712;
+    --code-text:#F0E3DA;
+    --code-accent:#F2B179;
+    --code-str:#8FD19E;
+    --sidebar-w:280px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+
+  .sidebar{
+    position:fixed; top:0; left:0; bottom:0; width:var(--sidebar-w);
+    background:var(--main-dark); color:#F0DFD6; overflow-y:auto;
+    padding:28px 0 40px; z-index:100;
+  }
+  .sidebar::-webkit-scrollbar{width:6px;}
+  .sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:3px;}
+  .sidebar-brand{padding:0 24px 22px; border-bottom:1px solid rgba(255,255,255,0.12); margin-bottom:18px;}
+  .sidebar-brand .tag{
+    display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.08em;
+    color:#F2B179; background:rgba(242,177,121,0.15); padding:3px 9px; border-radius:4px; margin-bottom:10px;
+  }
+  .sidebar-brand h1{font-size:17px; margin:0 0 6px; color:#FFFFFF; font-weight:700; line-height:1.3;}
+  .sidebar-brand p{font-size:12px; color:#D8B8A8; margin:0;}
+  .nav-group-label{
+    font-size:10.5px; font-weight:700; letter-spacing:0.09em; text-transform:uppercase;
+    color:#A8775F; padding:18px 24px 8px;
+  }
+  .sidebar a{
+    display:block; padding:8px 24px; color:#E3CBC0; text-decoration:none; font-size:13.5px;
+    border-left:3px solid transparent; transition:all 0.15s;
+  }
+  .sidebar a:hover{background:rgba(255,255,255,0.07); color:#FFFFFF;}
+  .sidebar a.sub{padding-left:38px; font-size:12.5px; color:#D8B8A8;}
+  .sidebar a.active{border-left-color:#F2B179; background:rgba(242,177,121,0.12); color:#FFFFFF;}
+
+  .content{margin-left:var(--sidebar-w); max-width:880px; padding:50px 56px 100px;}
+
+  .hero{margin-bottom:50px;}
+  .hero .eyebrow{font-size:12px; font-weight:700; letter-spacing:0.1em; color:var(--orange); text-transform:uppercase; margin-bottom:10px;}
+  .hero h1{font-size:38px; font-weight:800; color:var(--main); margin:0 0 14px; line-height:1.15;}
+  .hero .sub{font-size:16px; color:var(--gray); max-width:620px;}
+  .hero-stats{display:flex; gap:14px; margin-top:26px; flex-wrap:wrap;}
+  .hero-stat{background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 18px; font-size:13px; color:var(--gray);}
+  .hero-stat b{display:block; font-size:20px; color:var(--main); font-weight:800;}
+
+  section{margin-bottom:54px; scroll-margin-top:30px;}
+  h2.section-title{
+    font-size:24px; font-weight:800; color:var(--main); margin:0 0 6px;
+    padding-bottom:14px; border-bottom:2px solid var(--border);
+  }
+  h3{font-size:18px; font-weight:700; color:var(--ink); margin:32px 0 12px;}
+  h4{font-size:14.5px; font-weight:700; color:var(--main); margin:22px 0 10px; text-transform:uppercase; letter-spacing:0.03em;}
+  p{color:#3A4250; margin:0 0 14px; font-size:15px;}
+  ul, ol{color:#3A4250; font-size:15px; padding-left:22px; margin:0 0 16px;}
+  li{margin-bottom:7px;}
+  ol li::marker{font-weight:700; color:var(--main);}
+  strong{color:var(--ink);}
+
+  .callout{
+    background:var(--pale-orange); border-left:4px solid var(--orange); border-radius:6px;
+    padding:14px 18px; margin:18px 0; font-size:14px; color:#5C2E14;
+  }
+  .callout .icon{margin-right:6px;}
+
+  pre.code{
+    background:var(--code-bg); color:var(--code-text); padding:18px 20px; border-radius:8px;
+    overflow-x:auto; font-family:"Consolas","SF Mono", Monaco, monospace; font-size:13px;
+    line-height:1.65; margin:16px 0;
+  }
+  pre.code .c1{color:#A88B78; font-style:italic;}
+  pre.code .kw{color:var(--code-accent); font-weight:600;}
+  pre.code .fn{color:#F2C179;}
+  pre.code .str{color:var(--code-str);}
+
+  table{
+    width:100%; border-collapse:collapse; margin:18px 0; font-size:13.5px; background:var(--card);
+    border-radius:8px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.05);
+  }
+  table thead th{background:var(--main); color:#FFFFFF; text-align:left; padding:11px 16px; font-weight:600; font-size:12.5px; letter-spacing:0.02em;}
+  table tbody td{padding:10px 16px; border-bottom:1px solid var(--border); color:#3A4250;}
+  table tbody tr:last-child td{border-bottom:none;}
+  table tbody tr:nth-child(even){background:#FDFAF8;}
+
+  .checklist{list-style:none; padding:0;}
+  .checklist li{padding-left:28px; position:relative; margin-bottom:9px;}
+  .checklist li::before{content:"✓"; position:absolute; left:0; color:var(--green); font-weight:800;}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:18px 0;}
+  .mini-card{background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px 18px;}
+  .mini-card .k{font-size:12px; font-weight:700; color:var(--orange); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:4px;}
+  .mini-card .v{font-size:14px; color:var(--ink);}
+
+  .progress-top{position:fixed; top:0; left:var(--sidebar-w); right:0; height:3px; background:transparent; z-index:200;}
+  .progress-top .bar{height:100%; width:0%; background:linear-gradient(90deg, var(--orange), var(--light-orange)); transition:width 0.1s;}
+
+  footer{margin-left:var(--sidebar-w); padding:30px 56px 50px; color:var(--gray-light); font-size:12.5px; border-top:1px solid var(--border);}
+
+  @media (max-width: 900px){
+    .sidebar{display:none;}
+    .content, footer{margin-left:0; padding:30px 24px;}
+    .grid-2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-top"><div class="bar" id="progressBar"></div></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <span class="tag">PROJET 7 · TABLEAU</span>
+    <h1>Dashboard Performances Commerciales</h1>
+    <p>Guide complet Tableau · Global Superstore</p>
+  </div>
+
+  <a href="#intro" class="nav-link">1. Contexte & objectifs</a>
+  <a href="#dictionnaire" class="nav-link">2. Dictionnaire de données</a>
+  <a href="#tab-prep" class="nav-link">3. Connexion & préparation</a>
+  <a href="#tab-prep" class="nav-link sub">3.3 Hiérarchies</a>
+  <a href="#tab-calc" class="nav-link">4. Champs calculés</a>
+  <a href="#tab-calc" class="nav-link sub">4.1–4.2 KPI & marge</a>
+  <a href="#tab-calc" class="nav-link sub">4.3 LOD & comparaisons</a>
+  <a href="#tab-calc" class="nav-link sub">4.4–4.5 Classements</a>
+  <a href="#tab-structure" class="nav-link">5. Construction du dashboard</a>
+  <a href="#synthese" class="nav-link">6. Recommandations finales</a>
+</nav>
+
+<div class="content">
+
+  <div class="hero">
+    <div class="eyebrow">Guide pratique · Tableau · Niveau avancé</div>
+    <h1>Tableau de Bord Interactif des Performances Commerciales</h1>
+    <p class="sub">Construction complète d'un dashboard professionnel sur le dataset Global Superstore avec Tableau — de la connexion aux données jusqu'au design final.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>9 994</b>transactions</div>
+      <div class="hero-stat"><b>2021–2024</b>période couverte</div>
+      <div class="hero-stat"><b>4</b>régions US</div>
+      <div class="hero-stat"><b>4</b>pages de rapport</div>
+    </div>
+  </div>
+
+  <section id="intro">
+    <h2 class="section-title">1. Contexte et objectifs du projet</h2>
+
+    <h3>1.1 Problématique métier</h3>
+    <p>Une entreprise de distribution (Global Superstore) souhaite suivre ses performances commerciales en temps quasi réel : ventes, marges, performances régionales, et tendances par catégorie de produit. La direction commerciale a besoin d'un outil self-service pour explorer les données sans dépendre systématiquement de l'équipe Data.</p>
+
+    <h3>1.2 Objectifs du tableau de bord</h3>
+    <ul>
+      <li>Visualiser les KPI clés : Ventes (Sales), Profit, Marge, Quantité, Nombre de commandes.</li>
+      <li>Suivre les tendances temporelles (mensuelles, trimestrielles, annuelles) avec comparaison N / N-1.</li>
+      <li>Comparer les performances par Région, État, Catégorie et Segment de client.</li>
+      <li>Identifier les produits et clients les plus stratégiques (Top/Bottom performers).</li>
+      <li>Permettre un filtrage dynamique pour une exploration libre des données.</li>
+    </ul>
+
+    <h3>1.3 Pourquoi Tableau pour ce projet</h3>
+    <p>Tableau excelle sur l'exploration visuelle ad hoc et le drill-down rapide via hiérarchies — un vrai atout pour un dashboard où l'utilisateur final doit naviguer librement entre Région, État et Ville, ou entre Catégorie, Sous-Catégorie et Produit.</p>
+
+    <div class="callout">
+      <span class="icon">💡</span><strong>Global_Superstore.csv</strong> contient 9 994 lignes réalistes (2021-2024, 4 régions américaines, 3 catégories de produits) prêtes à importer directement dans Tableau.
+    </div>
+  </section>
+
+  <section id="dictionnaire">
+    <h2 class="section-title">2. Dictionnaire de données</h2>
+    <p>Avant toute construction, voici la structure exacte du fichier <code>Global_Superstore.csv</code>. Comprendre chaque colonne est essentiel pour construire des champs calculés cohérents.</p>
+
+    <table>
+      <thead><tr><th>Colonne</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Row ID</td><td>Entier</td><td>Identifiant unique de ligne</td></tr>
+        <tr><td>Order ID</td><td>Texte</td><td>Identifiant de commande (plusieurs lignes possibles)</td></tr>
+        <tr><td>Order Date</td><td>Date</td><td>Date de commande</td></tr>
+        <tr><td>Ship Date</td><td>Date</td><td>Date d'expédition</td></tr>
+        <tr><td>Ship Mode</td><td>Texte</td><td>Standard, First Class, Same Day...</td></tr>
+        <tr><td>Customer ID / Name</td><td>Texte</td><td>Identité du client</td></tr>
+        <tr><td>Segment</td><td>Texte</td><td>Consumer, Corporate, Home Office</td></tr>
+        <tr><td>Country / City / State / Region</td><td>Texte</td><td>Géographie</td></tr>
+        <tr><td>Product ID</td><td>Texte</td><td>Identifiant produit</td></tr>
+        <tr><td>Category</td><td>Texte</td><td>Furniture, Office Supplies, Technology</td></tr>
+        <tr><td>Sub-Category</td><td>Texte</td><td>Chairs, Phones, Binders...</td></tr>
+        <tr><td>Sales</td><td>Décimal</td><td>Chiffre d'affaires de la ligne</td></tr>
+        <tr><td>Quantity</td><td>Entier</td><td>Quantité vendue</td></tr>
+        <tr><td>Discount</td><td>Décimal (0-1)</td><td>Taux de remise appliqué</td></tr>
+        <tr><td>Profit</td><td>Décimal</td><td>Profit net de la ligne (peut être négatif)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tab-prep">
+  <h2 class="section-title">3. Préparation des données et connexion</h2>
+
+  <h3>3.1 Connexion à la source</h3>
+  <ol>
+    <li>Ouvre Tableau Desktop (ou Tableau Public) → Connecter → Fichier texte → sélectionne <strong>Global_Superstore.csv</strong>.</li>
+    <li>Sur l'écran de connexion, vérifie les types détectés (icône au-dessus de chaque colonne) : Order Date et Ship Date doivent être en type Date.</li>
+    <li>Clique sur l'icône de type au-dessus de « Order Date » si besoin → choisis Date.</li>
+    <li>Renomme la feuille de données <strong>« Ventes »</strong> dans l'onglet en bas (clic droit → Renommer).</li>
+  </ol>
+
+  <h3>3.2 Vérification de la qualité des données</h3>
+  <ul>
+    <li>Sales, Profit, Quantity → vérifie qu'ils sont en Mesure / Continu (icône # verte), pas en Dimension.</li>
+    <li>Discount doit être interprété comme mesure décimale, pas comme dimension catégorielle.</li>
+    <li>Region, State, City : assigne le rôle géographique correspondant (clic droit → Géographique).</li>
+  </ul>
+
+  <h3>3.3 Hiérarchies</h3>
+  <p>Crée deux hiérarchies pour permettre le drill-down dans les visuels :</p>
+  <ol>
+    <li>Glisse Region sur Country pour obtenir : Region &gt; State &gt; City. Clic droit sur un champ → Hiérarchie → Créer une hiérarchie.</li>
+    <li>Fais de même pour Category &gt; Sub-Category &gt; Product ID.</li>
+  </ol>
+</section>
+
+<section id="tab-calc">
+  <h2 class="section-title">4. Champs calculés (équivalent des mesures DAX)</h2>
+  <p>Dans Tableau, les calculs se créent via clic droit dans le panneau Données → Créer un champ calculé. Voici l'ensemble des champs essentiels, organisés comme en Power BI.</p>
+
+  <h4>4.1 Champs de base</h4>
+  <pre class="code"><span class="c1">// Profit Total</span>
+<span class="fn">Profit Total</span>
+<span class="kw">SUM</span>([Profit])
+
+<span class="c1">// Nombre de Commandes</span>
+<span class="fn">Nombre de Commandes</span>
+<span class="kw">COUNTD</span>([Order ID])
+
+<span class="c1">// Nombre de Clients</span>
+<span class="fn">Nombre de Clients</span>
+<span class="kw">COUNTD</span>([Customer ID])</pre>
+
+  <h4>4.2 Marge et rentabilité</h4>
+  <pre class="code"><span class="c1">// Marge (%)</span>
+<span class="fn">Marge (%)</span>
+<span class="kw">SUM</span>([Profit]) / <span class="kw">SUM</span>([Sales])
+<span class="c1">// → Format en pourcentage via clic droit sur le pill > Format par défaut</span>
+
+<span class="c1">// Panier Moyen</span>
+<span class="fn">Panier Moyen</span>
+<span class="kw">SUM</span>([Sales]) / <span class="kw">COUNTD</span>([Order ID])
+
+<span class="c1">// Commande Rentable (flag)</span>
+<span class="fn">Commande Rentable</span>
+<span class="kw">IF SUM</span>([Profit]) > 0 <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span></pre>
+
+  <h4>4.3 Comparaisons temporelles avec LOD Expressions</h4>
+  <p>Tableau n'a pas d'équivalent direct de SAMEPERIODLASTYEAR : on utilise les expressions de niveau de détail (LOD) combinées à DATEADD, ou plus simplement les calculs de table.</p>
+  <pre class="code"><span class="c1">// Approche LOD (sur table avec paramètre d'année sélectionnée)</span>
+<span class="fn">Ventes N-1</span>
+{ <span class="kw">FIXED</span> [Année] : <span class="kw">SUM</span>(
+    <span class="kw">IF</span> [Année] = <span class="kw">ATTR</span>([Année Sélectionnée]) - 1
+    <span class="kw">THEN</span> [Sales] <span class="kw">END</span>
+) }
+
+<span class="c1">// Évolution Ventes (%) — version champ calculé avec LOOKUP</span>
+<span class="fn">Évolution Ventes (%)</span>
+(<span class="kw">SUM</span>([Sales]) - <span class="kw">LOOKUP</span>(<span class="kw">SUM</span>([Sales]), -1)) / <span class="kw">ABS</span>(<span class="kw">LOOKUP</span>(<span class="kw">SUM</span>([Sales]), -1))</pre>
+
+  <div class="callout">
+    <span class="icon">💡</span>En pratique professionnelle Tableau, les comparaisons N/N-1 se font le plus souvent via les <strong>Calculs de tables rapides</strong> (clic droit sur la mesure dans Étiquette → Calcul de table rapide → Différence en %) plutôt que par un LOD complexe. C'est plus robuste et plus rapide à mettre en place.
+  </div>
+
+  <h4>4.4 Classements et Top N</h4>
+  <pre class="code"><span class="c1">// Rang Produit par Ventes (calcul de table, "Calculer selon" : Product ID)</span>
+<span class="fn">Rang Produit</span>
+<span class="kw">RANK</span>(<span class="kw">SUM</span>([Sales]))
+
+<span class="c1">// Top 10 Clients (flag)</span>
+<span class="fn">Top 10 Clients</span>
+<span class="kw">RANK</span>(<span class="kw">SUM</span>([Sales])) <= 10</pre>
+
+  <h4>4.5 Groupes de remise</h4>
+  <pre class="code"><span class="fn">Catégorie de Remise</span>
+<span class="kw">IF</span> [Discount] = 0 <span class="kw">THEN</span> <span class="str">"Aucune (0%)"</span>
+<span class="kw">ELSEIF</span> [Discount] <= 0.2 <span class="kw">THEN</span> <span class="str">"Faible (1-20%)"</span>
+<span class="kw">ELSEIF</span> [Discount] <= 0.4 <span class="kw">THEN</span> <span class="str">"Modérée (21-40%)"</span>
+<span class="kw">ELSE</span> <span class="str">"Élevée (>40%)"</span>
+<span class="kw">END</span></pre>
+</section>
+
+<section id="tab-structure">
+  <h2 class="section-title">5. Construction du Dashboard</h2>
+
+  <h3>5.1 Feuilles à préparer avant le dashboard</h3>
+  <p>Construis chaque visuel sur sa propre feuille (worksheet), puis assemble-les dans un dashboard. C'est le flux de travail standard Tableau.</p>
+
+  <table>
+    <thead><tr><th>Feuille</th><th>Type de visuel</th><th>Champs utilisés</th></tr></thead>
+    <tbody>
+      <tr><td>KPI_Ventes</td><td>Texte / Grand chiffre</td><td>SUM(Sales)</td></tr>
+      <tr><td>KPI_Profit</td><td>Texte / Grand chiffre</td><td>SUM(Profit)</td></tr>
+      <tr><td>KPI_Marge</td><td>Texte / Grand chiffre</td><td>Marge (%)</td></tr>
+      <tr><td>Tendance_Mensuelle</td><td>Ligne / Aire</td><td>Order Date (mois), SUM(Sales)</td></tr>
+      <tr><td>Carte_Region</td><td>Carte (symboles/remplissage)</td><td>State en détail, SUM(Sales) en couleur</td></tr>
+      <tr><td>Ventes_Categorie</td><td>Barres horizontales</td><td>Category, SUM(Sales), trié desc</td></tr>
+      <tr><td>Top10_Clients</td><td>Table / Barres</td><td>Customer Name, SUM(Sales), filtré Top 10</td></tr>
+      <tr><td>Treemap_SousCategorie</td><td>Treemap</td><td>Sub-Category, taille=Sales, couleur=Marge</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.2 Mise en page du Dashboard principal</h3>
+  <ol>
+    <li>Nouveau Dashboard → taille fixe 1366 × 768 (format écran standard).</li>
+    <li>Conteneur horizontal en haut → place les 3 feuilles KPI côte à côte.</li>
+    <li>Sous les KPI, un Conteneur vertical avec Tendance_Mensuelle (pleine largeur).</li>
+    <li>En dessous, un Conteneur horizontal avec Carte_Region (60%) et Ventes_Categorie (40%).</li>
+    <li>Filtres globaux : glisse Region et Année sur le dashboard, clic droit → Appliquer à toutes les feuilles en utilisant cette source de données.</li>
+  </ol>
+
+  <h3>5.3 Mise en forme des cartes KPI en grand chiffre</h3>
+  <ol>
+    <li>Sur la feuille KPI_Ventes, place SUM(Sales) sur Texte (icône Marque).</li>
+    <li>Clic droit sur le pill → Format → augmente la taille de police à 36-40pt, aligne au centre.</li>
+    <li>Ajoute un sous-titre via une zone de texte sous le chiffre : « Ventes Totales ».</li>
+    <li>Pour afficher l'évolution N-1, ajoute le calcul de table « Différence en % » en second élément.</li>
+  </ol>
+
+  <h3>5.4 Charte graphique recommandée</h3>
+  <table>
+    <thead><tr><th>Élément</th><th>Couleur / Style</th></tr></thead>
+    <tbody>
+      <tr><td>Palette catégorielle</td><td>#1F4E79, #2E86C1, #5DADE2 (nuances de bleu corporate)</td></tr>
+      <tr><td>Palette divergente (marge)</td><td>Rouge-Blanc-Vert (intégrée Tableau)</td></tr>
+      <tr><td>Fond dashboard</td><td>Blanc ou #F5F6FA</td></tr>
+      <tr><td>Police</td><td>Tableau Bold / Tableau Book</td></tr>
+      <tr><td>Titres de feuille</td><td>Masqués sur le dashboard, remplacés par zones de texte</td></tr>
+    </tbody>
+  </table>
+
+  <p>Pour créer une palette personnalisée réutilisable, ajoute ce bloc dans le fichier <code>Preferences.tps</code> (dossier Mon Tableau Repository) :</p>
+  <pre class="code">&lt;color-palette name=<span class="str">"Superstore Corporate"</span> type=<span class="str">"regular"</span>&gt;
+  &lt;color&gt;#1F4E79&lt;/color&gt;
+  &lt;color&gt;#2E86C1&lt;/color&gt;
+  &lt;color&gt;#5DADE2&lt;/color&gt;
+  &lt;color&gt;#85C1E9&lt;/color&gt;
+  &lt;color&gt;#1E8449&lt;/color&gt;
+  &lt;color&gt;#C0392B&lt;/color&gt;
+&lt;/color-palette&gt;</pre>
+
+  <h3>5.5 Interactivité : Actions de filtre</h3>
+  <ol>
+    <li>Dashboard → Actions → Ajouter une action → Filtre.</li>
+    <li>Feuille source : Ventes_Categorie. Feuilles cibles : Top10_Clients, Treemap_SousCategorie.</li>
+    <li>Déclenchement : Sélection (clic). L'utilisateur clique sur une catégorie pour filtrer le reste du dashboard.</li>
+    <li>Ajoute un bouton « Réinitialiser les filtres » via Objet → Bouton, action : Réinitialiser les feuilles.</li>
+  </ol>
+
+  <h3>5.6 Checklist avant publication</h3>
+  <ul class="checklist">
+    <li>Tous les titres d'axes sont explicites (pas de noms de champs bruts type 'SUM(Sales)').</li>
+    <li>Les info-bulles (Tooltips) ont été personnalisées pour chaque feuille.</li>
+    <li>Le dashboard a été testé en redimensionnement (mode Tailles automatique vs Fixe).</li>
+    <li>Publication sur Tableau Public ou Tableau Server testée avec succès.</li>
+  </ul>
+</section>
+
+
+  <section id="synthese">
+  <h2 class="section-title">6. Recommandations et prochaines étapes</h2>
+
+  <h3>6.1 Power BI vs Tableau — Comparatif rapide</h3>
+  <table>
+    <thead><tr><th>Critère</th><th>Power BI</th><th>Tableau</th></tr></thead>
+    <tbody>
+      <tr><td>Langage de calcul</td><td>DAX</td><td>Calculs de champ / LOD / Calculs de table</td></tr>
+      <tr><td>Time Intelligence</td><td>Très complet nativement</td><td>Plus manuel (calculs de table, LOD)</td></tr>
+      <tr><td>Modélisation relationnelle</td><td>Très robuste (vue Modèle dédiée)</td><td>Possible, moins central au workflow</td></tr>
+      <tr><td>Coût d'entrée</td><td>Gratuit (Desktop), licence Pro pour partage</td><td>Tableau Public gratuit, payant sinon</td></tr>
+      <tr><td>Écosystème</td><td>Intégration Microsoft (Excel, Azure, Teams)</td><td>Fort sur la visualisation pure</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 Recommandations métier issues du dashboard</h3>
+  <ul>
+    <li>Surveiller en priorité les commandes avec Discount &gt; 40% : structurellement déficitaires (cf. Projet 3).</li>
+    <li>La catégorie Technology affiche la meilleure marge — à mettre en avant avec une alerte visuelle dédiée.</li>
+    <li>Mettre en place une alerte automatique si la marge mensuelle descend sous un seuil défini, par exemple 10%.</li>
+  </ul>
+
+  <h3>6.3 Pour aller plus loin</h3>
+  <ul>
+    <li>Ajouter un Quoi-Si (paramètre Quoi-Si en Power BI ; paramètre + calcul associé en Tableau) pour simuler l'impact d'une remise sur la marge.</li>
+    <li>Publier le rapport (Power BI Service ou Tableau Public) et ajouter le lien dans ton portfolio GitHub Pages / LinkedIn.</li>
+    <li>Documenter ta démarche dans un court article LinkedIn : contexte, captures d'écran, enseignements clés.</li>
+  </ul>
+
+  <div class="grid-2">
+    <div class="mini-card">
+      <div class="k">Fichiers fournis</div>
+      <div class="v">Global_Superstore.csv · Maquette dashboard_mockup.jsx</div>
+    </div>
+    <div class="mini-card">
+      <div class="k">Prochaine étape suggérée</div>
+      <div class="v">Construire la Page 1 dans l'outil de ton choix, puis valider avant les pages 2-4</div>
+    </div>
+  </div>
+</section>
+
+
+</div>
+
+<footer>
+  Projet 7 — Guide Tableau · Global Superstore · Document généré pour usage personnel d'apprentissage Data Analyst
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    document.getElementById('progressBar').style.width = scrolled + '%';
+  });
+
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.sidebar a.nav-link');
+  function onScroll(){
+    let current = '';
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if(rect.top <= 120) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+</script>
+</body>
+</html>
